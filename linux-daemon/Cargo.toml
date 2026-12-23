@@ -2,7 +2,7 @@
 name = "zohara-linkd"
 version = "0.1.0"
 edition = "2021"
-license = "MIT OR GPL-3.0-or-later"
+license = "LicenseRef-MIT-No-AI"
 description = "Zohara Link Linux-side companion daemon: pairs with the Zohara Link Android app over TLS/TCP and exposes a local Unix-socket IPC for desktop clients (Waybar, GTK settings panels, etc.)."
 authors = ["Zohara OS Team <https://github.com/Zohaib8090/zohara-link>"]
 

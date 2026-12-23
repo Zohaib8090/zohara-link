@@ -40,10 +40,20 @@ real client of this daemon's Unix socket IPC (below) beyond
 1. Open Android Studio.
 2. Select **Open** and choose this directory.
 3. Allow Android Studio to fix any incompatibilities as it imports the project.
-4. Create a file named `.env` in the project directory and set `GEMINI_API_KEY` in it to your Gemini API key (see `.env.example`).
-5. Remove this line from `app/build.gradle.kts`: `signingConfig = signingConfigs.getByName("debugConfig")`.
-6. Run the app on an emulator or physical device.
+4. Debug builds are signed with a `debug.keystore` in the project directory (standard Android debug passwords). Put one there, or
+   remove this line from `app/build.gradle.kts`: `signingConfig = signingConfigs.getByName("debugConfig")`.
+5. Run the app on an emulator or physical device. No API key is needed.
 
 ## Run the Linux daemon locally
 
 See [linux-daemon/README.md](linux-daemon/README.md).
+
+## License
+
+Copyright (c) 2026 Zohaib Baig. Released under the [MIT No-AI License](LICENSE): the MIT terms plus one restriction.
+You may use, copy, change and share this project, but you may not train AI models on it or feed its code to AI tools.
+Because of that restriction it is not the standard MIT License and not open source by the usual definition.
+
+Versions released before this change stay under their earlier license (MIT or GPL-3.0-or-later).
+
+The texts of the earlier licenses are in [licenses/earlier](licenses/earlier).
