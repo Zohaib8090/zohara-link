@@ -46,11 +46,8 @@ jobs:
       - name: Compute version
         id: version
         run: |
-          VER=$(grep '^version' linux-daemon/Cargo.toml | head -1 | cut -d'"' -f2)
-          [ -n "$VER" ] || { echo "::error::Could not read version from Cargo.toml"; exit 1; }
-          # Cargo version + build time: always newer than the last build, so pacman sees an update.
-          VER="$VER.$(date -u +%Y%m%d%H%M)"
-          echo "version=$VER" >> "$GITHUB_OUTPUT"
+          echo "version=$(cat linux-daemon/VERSION)" >> "$GITHUB_OUTPUT"
+          echo "release=$(date -u +%Y%m%d%H%M)" >> "$GITHUB_OUTPUT"
 
       # The PKGBUILD's build() runs `cargo build --release --locked`, so
       # makepkg is also the compile check. --nodeps: the runtime dependencies (playerctl, ydotool, ...) are for the computer the
@@ -59,7 +56,7 @@ jobs:
         run: |
           chown -R builder:builder .
           cd linux-daemon
-          sudo -u builder env _PKGVER="${{ steps.version.outputs.version }}" makepkg --nocheck --skippgpcheck --nodeps
+          sudo -u builder env _PKGVER="${{ steps.version.outputs.version }}" _PKGREL="${{ steps.version.outputs.release }}" makepkg --nocheck --skippgpcheck --nodeps
           PKG_FILE=$(ls *.pkg.tar.zst | head -1)
           echo "package_file=$PKG_FILE" >> "$GITHUB_ENV"
           echo "package_path=linux-daemon/$PKG_FILE" >> "$GITHUB_ENV"

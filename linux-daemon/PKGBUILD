@@ -1,7 +1,9 @@
 # Maintainer: Zohara OS Team <https://github.com/Zohaib8090/zohara-link>
 pkgname=zohara-linkd
-pkgver=0.1.0
-pkgrel=1
+# Version: pkgver is the Zohara release in VERSION; pkgrel is the date and time of the build (UTC), so it shows as
+# 1.2.0-202701010600. Change VERSION only after that release has gone to stable.
+pkgver=${_PKGVER:-$(cat "$startdir/VERSION")}
+pkgrel=${_PKGREL:-1}
 pkgdesc="Zohara Link Linux companion daemon (pairs with the Zohara Link Android app)"
 arch=('x86_64')
 url="https://github.com/Zohaib8090/zohara-link"
@@ -28,11 +30,6 @@ backup=()
 install=zohara-linkd.install
 source=()
 sha256sums=()
-
-pkgver() {
-  # CI passes _PKGVER (Cargo version + build time) so every build is an update for pacman.
-  if [ -n "${_PKGVER:-}" ]; then echo "$_PKGVER"; else grep '^version' "$startdir/Cargo.toml" | head -1 | cut -d'"' -f2; fi
-}
 
 build() {
   cd "$startdir"
